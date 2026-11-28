@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Las Galletitas del Destino</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,700&family=Quicksand:wght@400;600&display=swap">
+<style>
+:root{--bg:#1a0b33;--bg2:#3a1466;--pk:#ffc2dc;--hot:#ff4f9a;--gold:#ffd66b;--w:#fff8fc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,var(--bg2),var(--bg) 70%) fixed;color:var(--w);font-family:Quicksand,system-ui,sans-serif;overflow-x:hidden}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700}
+h1{font-size:clamp(2.4rem,9vw,4.6rem);margin:.2em 0;line-height:1;background:linear-gradient(90deg,var(--pk),var(--gold),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px #ff4f9a55}
+h2{font-size:clamp(1.8rem,6vw,2.8rem);margin:.2em 0;color:var(--pk)}
+p{line-height:1.6}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{border:0;border-radius:99px;padding:.9em 1.8em;background:linear-gradient(135deg,var(--hot),#c04bff);color:#fff;font-weight:600;font-size:1.05rem;box-shadow:0 0 30px #ff4f9a77;transition:transform .2s}
+.btn:hover{transform:scale(1.05)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn.alt{background:#ffffff18;box-shadow:none;border:1px solid #ffffff44}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:none;gap:6px;justify-content:center;flex-wrap:wrap;padding:calc(8px + env(safe-area-inset-top,0px)) 8px 8px;background:#1a0b33cc;backdrop-filter:blur(8px)}
+nav.on{display:flex}
+nav button{border:1px solid #ffffff33;background:#ffffff12;border-radius:99px;padding:.4em .9em;font-size:.85rem}
+nav button.cur{background:var(--hot);border-color:var(--hot)}
+nav [hidden]{display:none}
+.scr{display:none;position:relative;z-index:2;min-height:100vh;max-width:920px;margin:auto;padding:90px 18px 60px;text-align:center}
+.scr.on{display:block}
+#intro{display:none;flex-direction:column;align-items:center;justify-content:center;padding-top:30px}
+#intro.on{display:flex}
+#intro p{max-width:520px;font-size:1.15rem;margin:1em 0 1.6em}
+.float{position:fixed;font-size:2.2rem;opacity:.8;animation:fl 14s ease-in-out infinite;z-index:1;pointer-events:none}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-40px) rotate(10deg)}}
+.tul{position:fixed;bottom:-6px;left:0;right:0;text-align:center;font-size:2.4rem;letter-spacing:.2em;z-index:1;pointer-events:none;white-space:nowrap;overflow:hidden;filter:drop-shadow(0 0 12px #ff4f9a)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;margin:26px 0}
+.ck{background:#ffffff0d;border:1px solid #ffffff2a;border-radius:24px;padding:16px 8px;position:relative;transition:transform .25s}
+.ck:hover{transform:translateY(-6px) rotate(-2deg);box-shadow:0 0 28px var(--c)}
+.ck .e{display:block;font-size:3.6rem;filter:var(--f);animation:bob 3s ease-in-out infinite}
+.ck small{display:block;margin-top:6px;font-size:.85rem}
+.ck b{position:absolute;top:6px;right:10px;font-size:1.2rem}
+.ck.shake .e{animation:shake .6s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+@keyframes shake{20%{transform:rotate(-18deg) scale(1.2)}40%{transform:rotate(18deg) scale(1.3)}60%{transform:rotate(-12deg) scale(1.4)}100%{transform:scale(1.8);opacity:0}}
+#leg{display:none;margin:20px auto;font-size:5rem;background:none;border:0;filter:drop-shadow(0 0 25px gold);animation:bob 2s infinite}
+#leg.on{display:block}
+.hint{opacity:.8;font-size:.95rem}
+.p{position:fixed;pointer-events:none;z-index:99;font-style:normal}
+#modal,#dr{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:#0b0418dd}
+#modal.on,#dr.on{display:flex}
+.slip{background:linear-gradient(#fffdf5,#ffeef6);color:#4a1840;border-radius:18px;padding:30px 26px;max-width:440px;box-shadow:0 0 60px #ffd66b88;animation:pop .5s;border:2px dashed #e07aa8}
+.slip .serif{font-size:1.6rem;line-height:1.3;margin:.3em 0}
+.slip small{display:block;margin:6px 0 16px;color:#a0457a}
+@keyframes pop{from{transform:scale(.4) rotate(-6deg);opacity:0}}
+.env{margin:30px auto;width:min(300px,80vw);height:200px;background:linear-gradient(135deg,#ffd2e6,#ff9cc6);border-radius:10px;position:relative;cursor:pointer;box-shadow:0 0 40px #ff4f9a66;transition:transform .3s}
+.env:hover{transform:scale(1.04)}
+.env:before{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(to bottom right,transparent 49%,#ff7fb3 50%) , linear-gradient(to bottom left,transparent 49%,#ff7fb3 50%);clip-path:polygon(0 0,100% 0,50% 60%)}
+.env .seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:2.6rem;animation:bob 2s infinite;filter:drop-shadow(0 0 10px #fff)}
+.env.open{display:none}
+#letter{display:none;text-align:left;background:linear-gradient(#fffdf6,#ffeef5);color:#4a1840;border-radius:14px;padding:clamp(20px,5vw,44px);max-height:none;box-shadow:0 0 50px #ffd66b66;font-size:1.05rem;margin-top:20px;animation:pop .8s}
+#letter.on{display:block}
+#letter p{opacity:0;animation:fin .9s forwards}
+#letter .sig{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;font-size:1.5rem;color:#c2185b}
+@keyframes fin{to{opacity:1}}
+#sky{position:relative;height:52vh;min-height:300px;margin:20px 0;border-radius:24px;border:1px solid #ffffff2a;background:#ffffff08;overflow:hidden}
+.orb{position:absolute;width:38px;height:38px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#fff2b0,#ff9b1a 55%,#b24a00);font-size:.6rem;color:#a02800;opacity:.4;animation:tw 2.4s ease-in-out infinite;box-shadow:0 0 14px #ffb347}
+.orb:hover{opacity:1;transform:scale(1.2)}
+@keyframes tw{50%{opacity:.9}}
+.tray{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.slot{width:44px;height:44px;border-radius:50%;border:2px dashed #ffffff44;display:grid;place-items:center;font-size:.8rem}
+.slot.on{border:0;background:radial-gradient(circle at 35% 30%,#fff2b0,#ff9b1a 55%,#b24a00);box-shadow:0 0 18px gold;color:#a02800;animation:pop .6s}
+#dr .in{text-align:center;max-width:560px}
+#dr .d{font-size:clamp(7rem,30vw,13rem);filter:drop-shadow(0 0 60px gold);animation:bob 3s infinite}
+#dr .t{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.7rem;min-height:6em;color:var(--gold)}
+#dr{background:radial-gradient(circle,#6b4a00dd,#000000f2 70%)}
+.wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0}
+.w{background:#ffffff0d;border:2px solid #ffffff2a;border-radius:20px;padding:18px;text-align:left;transition:.2s}
+.w.sel{border-color:var(--gold);background:#ffd66b22;box-shadow:0 0 24px #ffd66b66}
+.w span{font-size:2rem}.w b{display:block;font-size:1.1rem}.w small{opacity:.85}
+.gal{text-align:left;margin:16px 0;background:#ffffff0d;border-radius:18px;padding:14px 18px}
+.gal h3{margin:.2em 0;color:var(--pk)}.gal li{margin:.5em 0;line-height:1.5}.gal li.x{opacity:.4}
+.chest{position:absolute;bottom:16px;right:16px;font-size:1.7rem;background:none;border:0;opacity:.35;transition:.3s;z-index:3}
+.chest:hover{opacity:1;transform:scale(1.3)}
+.chest.done{display:none}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,200%);z-index:90;background:linear-gradient(135deg,#ffd66b,#ff9bc8);color:#4a1840;padding:.8em 1.4em;border-radius:99px;font-weight:600;transition:transform .5s;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<nav id="nav">
+<button data-go="cookies">🥠 Galletitas</button><button data-go="letter">💌 Carta</button><button data-go="spheres">🔮 Esferas</button><button data-go="wishes" id="nw" hidden>🐉 Deseos</button><button data-go="gallery">🖼️ Galería</button><button data-go="final" id="nf" hidden>🌌 Final</button>
+<button id="mus" aria-label="Música">🎵</button><button id="cnt" disabled>✨ 0</button>
+</nav>
+
+<section class="scr on" id="intro">
+<span class="float" style="left:8%;top:18%">🥠</span><span class="float" style="right:10%;top:30%;animation-delay:-4s">🥠</span><span class="float" style="left:16%;top:62%;animation-delay:-8s">🥠</span><span class="float" style="right:18%;top:70%;animation-delay:-2s">✨</span>
+<div class="tul">🌷🌷🌷🌷🌷🌷🌷🌷🌷🌷🌷🌷🌷🌷🌷</div>
+<div style="font-size:3rem">🥠</div>
+<h1>Las Galletitas del Destino</h1>
+<p class="serif" style="font-size:1.4rem;margin:0;color:var(--pk)">Una historia escrita para Nina</p>
+<p>Dicen que el destino tiene muchas formas de sorprendernos, pero esta vez preparé algo exclusivamente para ti, Nina.</p>
+<button class="btn" id="start">DESCUBRIR MI DESTINO ❤️</button>
+</section>
+
+<section class="scr" id="cookies">
+<h2>La fábrica de galletitas</h2>
+<p>Elige una galletita, tócala y deja que se rompa. Cada una guarda un mensaje para ti.</p>
+<div class="shelf" id="shelf"></div>
+<p class="hint" id="hint"></p>
+<button id="leg" aria-label="Abrir la galletita legendaria">🥠</button>
+<button class="chest" data-c="0" aria-label="Cofre secreto">🧰</button>
+</section>
+
+<section class="scr" id="letter">
+<h2>Una carta que guarda mi corazón</h2>
+<p>Toca el sello para abrirla.</p>
+<div class="env" id="env" role="button" tabindex="0" aria-label="Abrir el sobre"><span class="seal">❤️</span></div>
+<div id="letterBox"></div>
+<button class="chest" data-c="1" aria-label="Cofre secreto">🧰</button>
+</section>
+
+<section class="scr" id="spheres">
+<h2>Las siete esferas del dragón</h2>
+<p>Hay siete esferas escondidas en este cielo. Búscalas: brillan apenas.</p>
+<div id="sky"></div>
+<div class="tray" id="tray"></div>
+<p id="spc" class="serif" style="font-size:1.4rem"></p>
+<button class="btn" id="again" style="display:none">Invocar al dragón 🐉</button>
+<button class="chest" data-c="2" aria-label="Cofre secreto">🧰</button>
+</section>
+
+<section class="scr" id="wishes"></section>
+
+<section class="scr" id="gallery">
+<h2>Galería de mensajes</h2>
+<p id="galp"></p><div id="galbox"></div>
+</section>
+
+<section class="scr" id="final">
+<div style="font-size:4rem">🌌</div>
+<h1>Entre millones de destinos</h1>
+<p class="serif" style="font-size:1.6rem">Creíste que estabas descubriendo los secretos del destino, pero el verdadero secreto es que todo esto fue creado porque eres alguien extraordinaria para mí.</p>
+<p>Nunca olvides cuánto vales.</p>
+<p class="serif" style="font-size:2rem;color:var(--gold)">TE QUIERO MUCHÍSIMO, MI NINA.</p>
+<p class="serif" style="font-size:1.4rem">Con amor, tu mamorcito ❤️</p>
+<p id="fst"></p>
+<button class="btn" id="rain">Lluvia de tulipanes 🌷</button>
+<button class="btn alt" id="reset">Reiniciar aventura</button>
+</section>
+
+<div id="modal"></div>
+<div id="dr"><div class="in"><div class="d">🐉</div><div class="t" id="dt"></div><button class="btn" id="dgo" style="display:none">Pedir mis deseos ✨</button></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SIGN="Con amor, tu mamorcito ❤️";
+const C=[
+{id:"amor",n:"Galletitas de amor",i:"💗",f:"hue-rotate(300deg) saturate(2)",m:["Contigo aprendí que el amor no hace ruido: llega como una mañana tranquila y se queda.","Tu sonrisa es mi lugar favorito del mundo, y siempre quiero volver.","Si me dieran a elegir otra vez, te elegiría con los ojos cerrados.","Eres mi calma después del día más largo.","Cada vez que pienso en ti, el corazón se me acomoda en su sitio."]},
+{id:"futuro",n:"Galletitas del futuro",i:"🔮",f:"hue-rotate(200deg) saturate(1.6)",m:["En mi futuro hay muchas mañanas contigo, y todas huelen a café y a risas.","Vamos a llenar un mapa entero de lugares que visitaremos juntos.","Lo mejor de mis planes es que casi todos terminan contigo.","El futuro me da menos miedo desde que puedo imaginarlo a tu lado.","Algún día te contaré todo esto mirándote a los ojos, y no me alcanzarán las palabras."]},
+{id:"tulipanes",n:"Galletitas de tulipanes",i:"🌷",f:"hue-rotate(330deg) saturate(1.4)",m:["Eres como un tulipán: delicada por fuera, firme por dentro y preciosa en cualquier estación.","Si cada tulipán fuera un motivo para quererte, tendría un jardín sin final.","Hay flores que se admiran un instante; tú eres de las que se quieren para siempre.","Tu ternura abre despacio, como un tulipán al sol, y vale cada minuto de espera.","Los tulipanes rosados florecen para ti; yo solo me encargo de regalártelos."]},
+{id:"alma",n:"Galletitas del alma",i:"🕊️",f:"hue-rotate(250deg) saturate(1.8)",m:["Tu alma y la mía se reconocieron antes que nuestros nombres.","Hay personas que se sienten como hogar. Tú eres el mío.","Tu luz interior es lo más bonito que he conocido.","Mi alma está tranquila cuando está cerca de la tuya.","Lo que siento por ti no cabe en palabras; vive en lo más profundo de mí."]},
+{id:"bleach",n:"Galletitas de Bleach",i:"⚔️",f:"hue-rotate(160deg) saturate(1.2) brightness(1.2)",m:["Si nos separaran mundos enteros, los atravesaría todos para encontrarte.","Los vínculos de verdad trascienden cualquier mundo. El nuestro también.","Entre mil almas, reconocería tu presencia sin dudar un segundo.","Tu fortaleza brilla como una espada que nunca se dobla: no por dureza, sino por convicción.","Nuestro lazo no depende de la distancia, sino de la fuerza con que nos elegimos."]},
+{id:"dragon",n:"Galletitas de Dragon Ball",i:"🐉",f:"hue-rotate(340deg) saturate(2.4)",m:["Si reuniera las siete esferas, mi primer deseo sería verte feliz.","Mi segundo deseo: que cada sueño tuyo se cumpla, grande o pequeño.","Mi tercer deseo: aventuras contigo, sin final.","Tienes la fuerza de quien supera cada límite y sigue creciendo.","Ningún dragón concede lo que tú ya me das: ganas de ser mejor."]},
+{id:"leyenda",n:"Galletitas legendarias",i:"👑",f:"hue-rotate(20deg) saturate(2.6) brightness(1.15)",m:["Estudiar con tanto esfuerzo es otra forma de volar. Estoy muy orgulloso de ti.","Nunca olvides que eres capaz de todo lo que te propongas.","Eres extraordinaria, y no lo digo por quererte: lo digo porque es verdad.","Gracias por existir, por tu paciencia y por dejarme caminar a tu lado.","Tú no eres un destino que encontré: eres el que habría elegido siempre."]}];
+const GOLD=["Galletita dorada: hoy mereces un abrazo largo y un postre enorme.","Galletita dorada: eres mi casualidad favorita.","Galletita dorada: respira, sonríe, y recuerda que vas muy bien.","Galletita dorada: tu risa vale más que todo el oro.","Galletita dorada: contigo cada día pesa menos y brilla más."];
+const CHEST=["Cofre 1: un beso volador directo desde mi corazón al tuyo 😘","Cofre 2: un vale por una tarde entera de lo que tú quieras 🎟️","Cofre 3: un secreto: me encanta cuando te ríes sin darte cuenta 🌷"];
+const WS=[["🌙","Un día mágico","Una cita especial pensada solo para ti."],["🌷","Un jardín infinito","Un jardín de tulipanes que nunca se marchita."],["💌","Una carta del futuro","Palabras mías que te esperan más adelante."],["🤗","Un abrazo infinito","Uno que dura hasta que tú digas basta."],["✈️","Un viaje de ensueño","Un destino elegido por ti, para los dos."],["🗝️","Un tesoro secreto","Algo escondido que solo tú sabrás encontrar."]];
+const LET=["Mi querida Nina, mi cachetoncita:","Hay personas que llegan a la vida como un jardín de tulipanes: primero no lo notas, y de pronto todo huele a primavera. Así llegaste tú. Eres hermosa, y no solo por fuera: cada parte de ti es una flor distinta. Tu ternura es un tulipán rosado, tu risa uno blanco que alumbra cualquier día gris, tu paciencia uno dorado, y tu valentía uno morado que abre con fuerza aun cuando el viento sopla en contra.","Estoy muy orgulloso de ti. Veo tu esfuerzo y tu dedicación en cada hora de estudio, en cada noche en que sigues aunque el cansancio pesa. Tienes una fortaleza que quizá no ves, pero yo sí: la fortaleza de quien se levanta, insiste y termina consiguiendo lo que sueña. Cada logro tuyo es mérito tuyo, y yo tengo la suerte de aplaudirte de cerca.","Si hay algo que me enseñó Bleach, es que un alma puede reconocer a otra aunque las separen mundos enteros. Si estuviéramos en un universo infinito, entre millones y millones de almas, yo te encontraría a ti. Los vínculos verdaderos no entienden de distancias, y el nuestro es de esos.","Y si Dragon Ball me concediera un deseo por cada esfera, no necesitaría las siete. Mis deseos serían simples: verte feliz, verte cumplir cada uno de tus sueños y compartir contigo muchas aventuras, grandes y pequeñas. Lo demás ya lo tengo, porque te tengo a ti.","Gracias por existir, por confiar en mí y por dejarme caminar a tu lado. Quiero muchos momentos juntos: tardes tranquilas, risas tontas, viajes, abrazos largos y días comunes que contigo se vuelven especiales.","Entre millones de destinos, volvería a elegir<br>el camino que me llevara hasta ti.","Con muchísimo amor,<br>TU MAMORCITO ❤️🌷"];
+const POS=[[8,20],[72,12],[40,48],[88,60],[18,78],[58,82],[50,10]];
+let S={seen:{},sp:[],ch:[],w:[],letter:0,leg:0,ach:[]};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("gd")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("gd",JSON.stringify(S))}catch(e){}};
+const seenN=c=>(S.seen[c]||[]).length,total=()=>C.reduce((a,c)=>a+seenN(c.id),0);
+const disc=()=>total()+S.sp.length+S.ch.length+S.letter+S.leg;
+let toastT;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),3200)}
+function ach(k,t){if(S.ach.includes(k))return;S.ach.push(k);save();setTimeout(()=>toast("🏆 Logro: "+t),400)}
+function burst(x,y,ch,n=16){for(let i=0;i<n;i++){const e=document.createElement("i");e.className="p";e.textContent=ch[i%ch.length];e.style.cssText=`left:${x}px;top:${y}px;font-size:${12+Math.random()*16}px`;document.body.appendChild(e);const a=Math.random()*6.28,d=40+Math.random()*110;e.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+70}px) rotate(${Math.random()*360}deg) scale(.4)`,opacity:0}],{duration:900+Math.random()*700,easing:"ease-out"}).onfinish=()=>e.remove()}}
+function rain(ch,n=40){for(let i=0;i<n;i++){const e=document.createElement("i");e.className="p";e.textContent=ch[i%ch.length];e.style.cssText=`left:${Math.random()*100}vw;top:-40px;font-size:${18+Math.random()*22}px`;document.body.appendChild(e);e.animate([{transform:"translateY(0) rotate(0)"},{transform:`translateY(${innerHeight+80}px) rotate(${Math.random()*540}deg)`}],{duration:3000+Math.random()*3000,delay:Math.random()*2000,fill:"backwards"}).onfinish=()=>e.remove()}}
+function upd(){$("#cnt").textContent="✨ "+disc();$("#nw").hidden=S.sp.length<7;$("#nf").hidden=!S.leg;$$(".chest").forEach(b=>b.classList.toggle("done",S.ch.includes(+b.dataset.c)))}
+let cur="intro";
+function go(id){$$(".scr").forEach(s=>s.classList.toggle("on",s.id===id));cur=id;$("#nav").classList.toggle("on",id!=="intro");$$("nav [data-go]").forEach(b=>b.classList.toggle("cur",b.dataset.go===id));scrollTo(0,0);({cookies:rShelf,spheres:rSph,wishes:rWish,gallery:rGal,final:rFinal,letter:rLetter})[id]?.();upd()}
+$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+$("#start").onclick=e=>{au.play().then(()=>$("#mus").style.opacity=1).catch(()=>{});burst(e.clientX,e.clientY,["🥠","✨","💖","🌷"],24);rain(["✨","🌷"],20);setTimeout(()=>go("cookies"),900)};
+function modal(h){const m=$("#modal");m.innerHTML=h;m.classList.add("on");m.querySelector("[data-x]").onclick=()=>m.classList.remove("on")}
+function slip(i,tag,msg){modal(`<div class="slip"><div style="font-size:2.4rem">${i}</div><small>${tag}</small><div class="serif">“${msg}”</div><small>${SIGN}</small><button class="btn" data-x>Guardar en mi colección</button></div>`)}
+function rShelf(){const sh=$("#shelf");sh.innerHTML="";C.forEach(c=>{const b=document.createElement("button");b.className="ck";b.style.setProperty("--f",c.f);b.style.setProperty("--c","#ff4f9a");const n=seenN(c.id);b.innerHTML=`<b>${c.i}</b><span class="e">🥠</span><small>${c.n}<br>${n}/5</small>`;b.onclick=()=>brk(b,c);sh.appendChild(b)});const left=35-total(),sl=7-S.sp.length;$("#hint").textContent=S.leg||(left<=0&&sl<=0)?"":`Algo dorado duerme en alguna parte… Faltan ${left} galletitas y ${sl} esferas para despertarlo.`;$("#leg").classList.toggle("on",left<=0&&sl<=0)}
+function brk(b,c){const got=S.seen[c.id]||(S.seen[c.id]=[]),rest=[0,1,2,3,4].filter(i=>!got.includes(i));if(!rest.length)return toast("Esta categoría ya está completa ✨");b.classList.add("shake");const r=b.getBoundingClientRect(),i=rest[Math.random()*rest.length|0];setTimeout(()=>{burst(r.left+r.width/2,r.top+40,["🥠","✨","🍪","💖"],22);got.push(i);save();slip(c.i,c.n,c.m[i]);rShelf();upd();ach("first","Tu primera galletita");if(got.length==5)ach("c"+c.id,"Colección completa: "+c.n);if(total()==35)ach("all","Las 35 galletitas del destino");if(Math.random()<.3)goldCookie()},650)}
+function goldCookie(){const g=document.createElement("button");g.textContent="🥠";g.className="p";g.setAttribute("aria-label","Galletita dorada");g.style.cssText="pointer-events:auto;background:none;border:0;font-size:3rem;filter:drop-shadow(0 0 16px gold) saturate(2.5);top:20vh;left:-60px";document.body.appendChild(g);g.animate([{transform:"translate(0,0)"},{transform:`translate(${innerWidth+120}px,${innerHeight*.4}px)`}],{duration:7000}).onfinish=()=>g.remove();g.onclick=e=>{burst(e.clientX,e.clientY,["⭐","✨","🌟"],20);g.remove();slip("🌟","Galletita dorada",GOLD[Math.random()*5|0]);ach("gold","Atrapaste una galletita dorada")}}
+$("#leg").onclick=e=>{burst(e.clientX,e.clientY,["👑","✨","🌷","💖"],30);S.leg=1;save();rain(["🌷","💖","✨"],60);modal(`<div class="slip" style="max-height:88vh;overflow:auto"><div style="font-size:2.6rem">👑</div><div class="serif" style="font-size:1.35rem">Creíste que estabas descubriendo los secretos del destino, pero el verdadero secreto es que todo esto fue creado porque eres alguien extraordinaria para mí.<br><br>Nunca olvides cuánto vales.<br><br><b>TE QUIERO MUCHÍSIMO, MI NINA.</b><br><br>CON AMOR, TU MAMORCITO ❤️</div><br><button class="btn" data-x>Ver el final 🌌</button></div>`);$("#modal [data-x]").onclick=()=>{$("#modal").classList.remove("on");ach("leg","La galletita legendaria");go("final")};upd()};
+function rLetter(){if(S.letter)openLetter(true)}
+function openLetter(q){$("#env").classList.add("open");const b=$("#letterBox");b.innerHTML='<div id="letter" class="on">'+LET.map((t,i)=>`<p style="animation-delay:${q?0:.6+i*.9}s${i>=LET.length-2?";font-family:Cormorant Garamond,Georgia,serif;font-style:italic;font-weight:700;font-size:1.4rem;color:#c2185b":""}">${t}</p>`).join("")+"</div>";if(!q){rain(["🌷","🌸"],40);S.letter=1;save();ach("let","Abriste la carta");upd()}}
+$("#env").onclick=()=>openLetter(false);$("#env").onkeydown=e=>{if(e.key=="Enter"||e.key==" ")openLetter(false)};
+function rSph(){const sk=$("#sky");sk.innerHTML="";POS.forEach((p,i)=>{if(S.sp.includes(i))return;const o=document.createElement("button");o.className="orb";o.style.cssText=`left:${p[0]}%;top:${p[1]}%;animation-delay:${i*.4}s`;o.setAttribute("aria-label","Esfera escondida");o.textContent="★".repeat(i+1);o.onclick=e=>{burst(e.clientX,e.clientY,["⭐","✨","🔶"],18);S.sp.push(i);save();ach("s1","Primera esfera encontrada");rSph();upd();if(S.sp.length==7)setTimeout(dragon,1200)};sk.appendChild(o)});$("#tray").innerHTML=[0,1,2,3,4,5,6].map(i=>`<div class="slot ${S.sp.includes(i)?"on":""}">${S.sp.includes(i)?"★".repeat(i+1):""}</div>`).join("");$("#spc").textContent=`Esferas: ${S.sp.length} / 7`;$("#again").style.display=S.sp.length==7?"inline-block":"none"}
+$("#again").onclick=dragon;
+function type(el,txt,done){el.textContent="";let i=0;const t=setInterval(()=>{el.textContent+=txt[i++];if(i>=txt.length){clearInterval(t);done&&done()}},38)}
+function dragon(){const d=$("#dr");d.classList.add("on");$("#dgo").style.display="none";rain(["✨","🌟"],30);type($("#dt"),"Has reunido las siete esferas del destino. Tu corazón ha sido escuchado. Hoy tienes tres deseos para elegir.",()=>$("#dgo").style.display="inline-block");ach("dr","Invocaste al dragón")}
+$("#dgo").onclick=()=>{$("#dr").classList.remove("on");go("wishes")};
+let pick=[];
+function rWish(){const el=$("#wishes");if(S.w.length==3){el.innerHTML=`<h2>Tus tres deseos</h2><p>El dragón los guardó para ti.</p><div class="wg">${S.w.map(i=>`<div class="w sel"><span>${WS[i][0]}</span><b>${WS[i][1]}</b><small>${WS[i][2]}</small></div>`).join("")}</div><p class="serif" style="font-size:1.4rem">${SIGN}</p><button class="btn" id="gar">Ver mi jardín de tulipanes 🌷</button>`;$("#gar").onclick=()=>{rain(["🌷","🌷","🌸"],90);ach("gar","Tu jardín infinito")};return}
+el.innerHTML=`<h2>Elige tus tres deseos</h2><p>Exactamente tres. <b id="wc">0 / 3</b></p><div class="wg">${WS.map((w,i)=>`<button class="w" data-i="${i}"><span>${w[0]}</span><b>${w[1]}</b><small>${w[2]}</small></button>`).join("")}</div><button class="btn" id="wok" disabled>Confirmar deseos</button>`;pick=[];$$(".w").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,k=pick.indexOf(i);if(k>=0)pick.splice(k,1);else if(pick.length<3)pick.push(i);else toast("Solo puedes elegir tres");b.classList.toggle("sel",pick.includes(i));$("#wc").textContent=pick.length+" / 3";$("#wok").disabled=pick.length!=3});$("#wok").onclick=()=>{S.w=[...pick];save();rain(["🌟","💖"],40);ach("w","Tres deseos concedidos");rWish();upd()}}
+function rGal(){$("#galp").textContent=`${total()} de 35 mensajes descubiertos`;$("#galbox").innerHTML=C.map(c=>`<div class="gal"><h3>${c.i} ${c.n} (${seenN(c.id)}/5)</h3><ul>${c.m.map((m,i)=>(S.seen[c.id]||[]).includes(i)?`<li>${m}</li>`:`<li class="x">🥠 Sin descubrir</li>`).join("")}</ul></div>`).join("")+`<div class="gal"><h3>🏆 Logros</h3><p>${S.ach.length} desbloqueados · cofres: ${S.ch.length}/3</p></div>`}
+function rFinal(){$("#fst").textContent=`Descubrimientos: ${disc()} · Galletitas: ${total()}/35 · Esferas: ${S.sp.length}/7`;rain(["🌷","✨","💖"],30)}
+$("#rain").onclick=()=>rain(["🌷","🌸","💖"],80);
+$("#reset").onclick=()=>{if(confirm("¿Reiniciar todo el progreso?")){S={seen:{},sp:[],ch:[],w:[],letter:0,leg:0,ach:[]};save();$("#env").classList.remove("open");$("#letterBox").innerHTML="";go("intro")}};
+$$(".chest").forEach(b=>b.onclick=e=>{const c=+b.dataset.c;if(S.ch.includes(c))return;S.ch.push(c);save();burst(e.clientX,e.clientY,["💎","✨","💖"],20);slip("🧰","Cofre secreto",CHEST[c]);ach("ch","Encontraste un cofre secreto");if(S.ch.length==3)ach("ch3","Los tres cofres secretos");upd()});
+const au=new Audio("musica.mp3");au.loop=true;au.volume=.6;
+$("#mus").onclick=()=>{if(au.paused){au.play().then(()=>$("#mus").style.opacity=1).catch(()=>toast("No se pudo reproducir la música"))}else{au.pause();$("#mus").style.opacity=.5}};
+$("#mus").style.opacity=.5;
+const cv=$("#bg"),cx=cv.getContext("2d");let st=[];function rs(){cv.width=innerWidth;cv.height=innerHeight;st=Array.from({length:110},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.6+.3,p:Math.random()*6,g:Math.random()<.2}))}rs();addEventListener("resize",rs);
+(function f(t){cx.clearRect(0,0,cv.width,cv.height);st.forEach(s=>{cx.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));cx.fillStyle=s.g?"#ffd66b":"#fff";cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.3);cx.fill();if(s.g){s.y-=.15;if(s.y<0)s.y=cv.height}});requestAnimationFrame(f)})(0);
+upd();
+</script>
+</body>
+</html>
